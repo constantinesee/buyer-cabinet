@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кабинет покупателя</title>
+<meta name="description" content="Прототип: статус заявки, подобранные товары и счёт">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23b4470f' stroke-width='7'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="demo-bar"><div class="wrap">
+  <span id="demo-label">Демо: состояние заявки</span>
+  <div id="demo" role="group" aria-labelledby="demo-label"></div>
+</div></div>
+<header class="wrap top"><strong>Кабинет покупателя</strong><span id="number"></span></header>
+<p id="error" class="wrap" hidden role="alert">Не удалось загрузить заявку. Обновите страницу. Если вы запускаете проект локально, откройте его через веб-сервер, как описано в README.</p>
+<main id="page" class="wrap" hidden>
+  <div class="hero">
+    <section id="status" tabindex="-1" aria-label="Статус заявки" aria-live="polite"></section>
+    <aside id="money" aria-label="Итог и счёт"></aside>
+  </div>
+  <section class="items">
+    <div class="head"><h2>Товары</h2><span id="items-count"></span></div>
+    <table>
+      <thead><tr><th>№</th><th>Вы просили</th><th>Предлагаем</th><th class="r">Кол-во</th><th class="r">Цена</th><th class="r">Сумма</th><th>Отгрузка</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </section>
+  <section class="payer"><h2>Реквизиты</h2><dl id="payer"></dl><p class="fine">Реквизиты учебные, не для реальных платежей.</p></section>
+</main>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
