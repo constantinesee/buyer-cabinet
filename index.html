@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NovaSkill: свой отдел продаж или аутсорс</title>
+<meta name="description" content="Интерактивный отчёт для коммерческого директора: поток, воронка, загрузка и расчёт штата.">
+<meta name="theme-color" content="#f4f6fb">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23202a6b'/><circle cx='16' cy='19' r='7' fill='%23ffa630'/></svg>">
+<link rel="preload" href="fonts/geologica-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#top">NovaSkill</a>
+  <nav aria-label="Разделы"><a href="#flow">Поток</a><a href="#now">Аутсорс</a><a href="#funnel">Воронка</a><a href="#staff">Штат</a><a href="#plan">План</a></nav>
+  <button class="btn small" type="button" data-rec>Показать рекомендацию</button>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+  <h1>Переходить к своей команде. Аутсорс оставить на запуски</h1>
+  <div class="answer">
+    <p class="lead">Две трети клиентов пишут вечером, а первого ответа ждут почти девять часов. Своя смена с вечерним графиком закрывает обычные дни, подрядчик помогает в пики.</p>
+    <dl class="big">
+      <div><dt>в смене каждый день</dt><dd>7</dd></div>
+      <div><dt>базовый штат при 5/2</dt><dd>10</dd></div>
+      <div class="hot"><dt>штат с резервом</dt><dd>12</dd></div>
+    </dl>
+  </div>
+</div>
+<figure class="sky" aria-labelledby="skycap">
+  <div class="skyin">
+    <div class="win"><b>64% контактов</b><span>с 18:30 до 22:30</span></div>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <div class="hours" aria-hidden="true"><span style="left:0">0:00</span><span style="left:25%">6:00</span><span style="left:50%">12:00</span><span style="left:75%">18:00</span><span style="left:100%">24:00</span></div>
+  </div>
+  <figcaption id="skycap" class="wrap">Один день августа: 176 точек, это 176 новых контактов. Если клиент написал в 20:30, при медиане 8 ч 40 мин первый ответ придёт в 5:10. <span>Точки вне вечернего окна расставлены условно.</span></figcaption>
+</figure>
+</section>
+
+<section id="flow"><div class="wrap">
+  <div class="head"><h2>Поток вырос почти вдвое за два месяца</h2>
+    <div class="seg" role="group" aria-label="Период" id="period"><button type="button" data-m="0">Июнь</button><button type="button" data-m="1">Июль</button><button type="button" data-m="2">Август</button></div></div>
+  <div class="flow">
+    <dl class="kpi" aria-live="polite">
+      <div><dt>новых тёплых контактов в день</dt><dd id="k1"></dd><p id="k1n"></p></div>
+      <div><dt>горячих заявок в день</dt><dd id="k2"></dd><p id="k2n"></p></div>
+      <div><dt>контактов приходит вечером</dt><dd id="k3"></dd><p>64% дневного потока</p></div>
+      <div><dt>менеджеров нужно в смене</dt><dd id="k4"></dd><p id="k4n"></p></div>
+    </dl>
+    <figure class="bars"><div id="bars"></div><figcaption>Тёплых контактов в день. В запуск поток в 2,4 раза выше августовского, на пике почти в 4 раза. Горячих заявок на пике 86 против обычных 18.</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="now" class="tint"><div class="wrap">
+  <h2>У подрядчика хватает часов, но клиент всё равно ждёт</h2>
+  <div class="now">
+    <div>
+      <h3>Как быстро отвечают клиенту</h3>
+      <div class="cells" id="cells" role="img" aria-label="Из 100 обращений 6 получают ответ за 15 минут, ещё 28 за 3 рабочих часа, 66 ждут дольше"></div>
+      <ul class="legend"><li class="c1"><b>6%</b> за 15 минут</li><li class="c2"><b>28%</b> позже, но в пределах 3 рабочих часов</li><li class="c3"><b>66%</b> ещё дольше</li></ul>
+      <p>На 65% входящих сообщений сначала отвечает только автоматика.</p>
+    </div>
+    <div>
+      <h3>Часы команды в день</h3>
+      <div class="cmp"><div><span>Есть у подрядчика</span><i style="--w:100%"></i><b>57 ч</b></div><div><span>Нужно на поток</span><i class="need" style="--w:84.2%"></i><b>48 ч</b></div></div>
+      <p>9,2 менеджера в смене по 6,2 часа активности дают 57 часов. Этого больше, чем требует поток. Значит, искать причину надо в графике и контроле, а не только в числе людей.</p>
+      <dl class="facts"><div><dt>человек в штате</dt><dd>12</dd></div><div><dt>звонков на менеджера</dt><dd>96</dd></div><div><dt>сообщений на менеджера</dt><dd>118</dd></div><div><dt>минут на телефоне</dt><dd>128</dd></div></dl>
+    </div>
+  </div>
+</div></section>
+
+<section id="funnel"><div class="wrap">
+  <div class="head"><h2 id="fh"></h2>
+    <div class="seg" role="group" aria-label="Тип обращений" id="ftype"><button type="button" data-f="warm">Тёплые контакты</button><button type="button" data-f="hot">Горячие заявки</button></div></div>
+  <div class="fun" id="fun" aria-live="polite"></div>
+  <p class="note" id="fnote"></p>
+</div></section>
+
+<section id="staff" class="tint"><div class="wrap">
+  <h2>Семь менеджеров держат обычный день, но не запуск</h2>
+  <div class="sim">
+    <div class="ctrl">
+      <div class="seg" role="group" aria-label="Тип дня" id="day"><button type="button" data-d="176">Обычный день</button><button type="button" data-d="420">Запуск</button><button type="button" data-d="690">Пик запуска</button></div>
+      <label for="n">Менеджеров в смене</label>
+      <div class="num"><button type="button" id="minus" aria-label="Убрать одного менеджера">−</button><output id="nout" for="n"></output><button type="button" id="plus" aria-label="Добавить одного менеджера">+</button></div>
+      <input type="range" id="n" min="3" max="28" step="1">
+      <div class="scale" aria-hidden="true"><span>3</span><span>28</span></div>
+    </div>
+    <div class="res" id="res" aria-live="polite">
+      <div class="status"><b id="st"></b><span id="stt"></span></div>
+      <div class="people" id="people" aria-hidden="true"></div>
+      <dl class="facts"><div><dt>часов на человека при норме 7</dt><dd id="r1"></dd></div><div><dt>контактов на человека</dt><dd id="r2"></dd></div><div><dt>загрузка смены</dt><dd id="r3"></dd></div><div><dt id="r4t"></dt><dd id="r4"></dd></div></dl>
+    </div>
+  </div>
+  <h3 class="calc-h">Как получился штат</h3>
+  <ol class="calc">
+    <li><b>7 в смене</b><span>48 часов работы в день делим на 7 полезных часов, выходит 6,9. Округляем вверх.</span></li>
+    <li><b>10 в штате</b><span>7 человек на 7 дней, это 49 смен в неделю. При 5/2 сотрудник закрывает 5, выходит 9,8.</span></li>
+    <li><b>12 с резервом</b><span>Плюс 20% на отпуска, болезни и вечер. С 18:30 до 22:30 приходит около 31 часа работы, в эти 4 часа нужны 8 человек. Штат 12 даёт 8–9 в смене.</span></li>
+  </ol>
+  <p class="note">В задании указаны и 6 смен в неделю, и график 5/2. Штат посчитан по 5/2. При 6 сменах базы хватит в 9 человек, с резервом в 11. Резерв 20% моё допущение. Для запусков часы пересчитаны пропорционально потоку.</p>
+</div></section>
+
+<section id="plan"><div class="wrap">
+  <h2>Переходить за три месяца, с&nbsp;проверкой на каждом шаге</h2>
+  <ol class="plan">
+    <li><h3>Первый месяц</h3><p>Нанять руководителя и 4–5 менеджеров. Отдать им горячие заявки и вечер с 18:30 до 22:30. Остальное ведёт подрядчик.</p><p class="gate"><b>Идём дальше, если</b> медиана ответа вечером не больше 15 минут.</p></li>
+    <li><h3>Второй месяц</h3><p>Довести команду до 10 человек. Поделить одинаковые заявки между своими и подрядчиком и сравнить результат.</p><p class="gate"><b>Идём дальше, если</b> у своих не меньше 18 заказов из 100 тёплых и 61 из 100 горячих.</p></li>
+    <li><h3>Третий месяц</h3><p>Расширить штат до 12 и забрать весь обычный поток. С подрядчиком оставить договор на дни запусков.</p><p class="gate"><b>Готово, если</b> месяц прошёл без дефицита в обычные дни.</p></li>
+  </ol>
+  <div class="risk"><h3>Что проверить до найма</h3><ul>
+    <li><b>Стоимость.</b> В данных нет зарплат и цены подрядчика. Нужно сравнить цену одного полностью оплаченного заказа.</li>
+    <li><b>Рост.</b> Поток прибавляет около 38% в месяц. Если темп сохранится, в сентябре понадобится уже 10 человек в смене.</li>
+    <li><b>Связь скорости и продаж.</b> Данные её не доказывают. Это покажет сравнение во втором месяце.</li>
+  </ul></div>
+  <button class="btn" type="button" data-rec>Показать рекомендацию</button>
+</div></section>
+</main>
+
+<footer class="wrap"><p>Учебный проект. Компания NovaSkill и все данные за июнь–август 2026 года вымышлены.</p><p>Следующим шагом добавлю расчёт стоимости заказа и график смен по часам.</p></footer>
+
+<dialog id="rec" aria-labelledby="rech"><div class="dlg">
+  <button class="x" type="button" aria-label="Закрыть" data-close>×</button>
+  <h2 id="rech">Да, создавать свой отдел. Начать с вечерней смены</h2>
+  <ul>
+    <li><b>Почему.</b> 64% потока приходит с 18:30 до 22:30, а за 15 минут ответ получают только 6%. Поток вырос на 91% с июня.</li>
+    <li><b>Кого нанять.</b> 10 менеджеров при графике 5/2, с резервом 12. Руководитель сверх этого числа.</li>
+    <li><b>Как.</b> За три месяца, параллельно с подрядчиком. Его оставить на запуски: на пике нужно около 27 человек в смене.</li>
+    <li><b>Условие.</b> До найма сравнить стоимость оплаченного заказа у своих и у подрядчика.</li>
+  </ul>
+  <div class="row"><a class="btn" href="#plan" data-close>Открыть план</a><a class="btn ghost" href="#staff" data-close>Проверить расчёт</a></div>
+</div></dialog>
+<script src="app.js"></script>
+</body>
+</html>
