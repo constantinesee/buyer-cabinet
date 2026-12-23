@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>meelton: AI-разработчик и дизайнер</title>
+<meta name="description" content="Telegram-боты, сайты, приложения и карточки товаров. Делаю с помощью ИИ, от идеи до рабочей ссылки.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400..800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1c1c1f;--soft:#68686f;--bg:#fff;--blue:#0a63e0}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.45 Onest,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ol{margin:0;padding:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:8px}
+nav{position:sticky;top:0;z-index:5;background:#ffffffd9;backdrop-filter:saturate(1.6) blur(18px);-webkit-backdrop-filter:saturate(1.6) blur(18px)}
+nav div{max-width:1240px;margin:auto;padding:0 24px;height:56px;display:flex;align-items:center;gap:28px;font-size:15px}
+nav a{text-decoration:none}
+nav a:first-child{font-weight:700;font-size:18px;margin-right:auto}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 24px;border-radius:99px;background:var(--blue);color:#fff;font-weight:600;font-size:17px;text-decoration:none;transition:transform .2s}
+.btn:hover{transform:scale(1.04)}
+.btn.line{background:none;color:var(--blue);box-shadow:inset 0 0 0 1.5px var(--blue)}
+
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.hero,.how-wrap,.end{position:relative}
+.halo{width:fit-content;max-width:100%;margin:0 auto;background:#fff;box-shadow:0 0 36px 20px #fff;border-radius:60px}
+.hero{text-align:center;padding:48px 24px;min-height:calc(100svh - 56px);display:flex;flex-direction:column;justify-content:center}
+h1 span{display:inline-block;vertical-align:top;overflow:hidden;padding:.06em .04em .14em;margin:-.06em -.04em -.14em}h1 b{display:block;font-weight:inherit}
+h1{font-size:clamp(46px,8.6vw,124px);line-height:1;letter-spacing:-.045em;font-weight:700;text-wrap:balance}
+.hero .halo>p{font-size:clamp(19px,2vw,26px);line-height:1.35;color:var(--soft);max-width:30em;margin:26px auto 32px;text-wrap:balance}
+.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.hero small{display:block;width:fit-content;margin:56px auto 0;padding:4px 12px;border-radius:99px;background:#fff;color:var(--soft);font-size:15px}
+
+.work{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:0 14px}
+h2{grid-column:1/-1;text-align:center;font-size:clamp(36px,5.4vw,76px);line-height:1.05;letter-spacing:-.035em;font-weight:700;padding:clamp(80px,13vh,150px) 0 clamp(36px,6vh,64px)}
+.t{position:relative;overflow:hidden;border-radius:28px;background:var(--c,#f4f4f6);color:var(--f,var(--ink));text-align:center;display:flex;flex-direction:column;align-items:center;padding:56px 0 0;min-height:clamp(520px,52vw,740px)}
+.wide{grid-column:1/-1}
+.dark{--f:#f6f6f8;--s:#b1b1bd;--l:#8fb9ff}
+.t h3{font-size:clamp(30px,3.6vw,52px);line-height:1.08;letter-spacing:-.03em;font-weight:700;padding:0 24px;text-wrap:balance}
+.t p{font-size:clamp(17px,1.4vw,21px);color:var(--s,#55555d);max-width:27em;padding:0 24px;margin-top:12px;text-wrap:balance}
+.t .go{margin-top:16px;font-weight:600;font-size:18px;color:var(--l,var(--blue));text-decoration:none}
+.t .go:hover{text-decoration:underline;text-underline-offset:4px}
+.t .tag{font-size:14px;margin-top:14px;color:var(--s,#55555d)}
+.shot{width:100%;margin-top:auto;padding-top:36px;display:flex;justify-content:center}
+.shot img{display:block;max-width:100%;height:auto}
+
+.fix{margin:44px auto 60px;display:flex;flex-direction:column;align-items:center;gap:24px;padding:0 20px;width:100%}
+.fix output{font-size:clamp(24px,3.6vw,50px);line-height:1.2;font-weight:600;letter-spacing:-.025em;min-height:2.4em;display:grid;place-items:center;text-wrap:balance}
+.fix u{text-decoration:underline wavy #ff8d8d 2px;text-underline-offset:.2em}
+.fix button{font:600 17px Onest,system-ui,sans-serif;color:#0b3fa8;background:#fff;border:0;border-radius:99px;min-height:48px;padding:10px 26px;cursor:pointer}
+.fix button:focus-visible{outline-color:#fff}
+.cards{display:flex;justify-content:center;align-items:flex-end;padding:40px 0 56px}
+.cards img{width:34%;border-radius:18px;box-shadow:0 18px 44px #1f4a6a40}
+.cards img:first-child{transform:rotate(-7deg) translate(16%,4%)}
+.cards img:nth-child(2){z-index:1;width:38%}
+.cards img:last-child{transform:rotate(7deg) translate(-16%,4%)}
+
+.five{gap:14px;padding:44px 28px 44px;margin-top:auto}
+.five img{width:calc(20% - 11.2px);border-radius:16px}
+.chats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;width:100%;max-width:1240px;margin-top:auto;padding:52px 24px 64px}
+.chat{display:flex;flex-direction:column;gap:10px;background:#1b1b21;border-radius:26px;padding:20px 18px 22px;text-align:left;font-size:16px;line-height:1.4}
+.chat h4{margin:0 0 10px;font-size:18px;font-weight:600;display:flex;align-items:center;gap:10px}
+.chat h4::before{content:"";width:28px;height:28px;border-radius:50%;background:var(--a)}
+.me,.bot{padding:10px 14px;border-radius:18px;max-width:88%}
+.me{align-self:flex-end;background:var(--a);color:#101014;border-bottom-right-radius:6px}
+.bot{align-self:flex-start;background:#2c2c35;border-bottom-left-radius:6px}
+.key{text-align:center;padding:10px;border-radius:14px;box-shadow:inset 0 0 0 1.5px var(--a);color:var(--a);font-weight:600}
+.wait .chat span{opacity:0;transform:translateY(14px) scale(.92)}
+.chat span{transition:opacity .35s,transform .5s cubic-bezier(.3,1.5,.5,1);transition-delay:calc(var(--n)*140ms + var(--k,0)*420ms)}
+.chat .bot{--k:1}.chat .key{--k:2}.chat .key+.key{--k:2.3}
+
+.how{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:1240px;margin:auto;padding:0 24px;counter-reset:n}
+.how li{background:#fff;border-radius:22px;padding:22px;counter-increment:n;font-size:17px;color:var(--soft);line-height:1.45}
+.how b{display:block;color:var(--ink);font-size:22px;letter-spacing:-.015em;margin-bottom:6px}
+.how li::before{content:counter(n);display:block;font-size:22px;font-weight:700;color:var(--blue);margin-bottom:6px}
+.end{text-align:center;overflow:hidden;padding:clamp(100px,18vh,200px) 24px clamp(90px,14vh,150px)}
+.end h2{padding:0 0 32px;font-size:clamp(44px,7.4vw,104px)}
+footer button{font:inherit;color:var(--blue);background:none;border:0;padding:8px;cursor:pointer}
+footer{background:#fff;text-align:center;color:var(--soft);font-size:14px;padding:24px}
+
+@media(max-width:1080px){.chats{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){
+  nav div{gap:18px}nav .x{display:none}
+  .work{grid-template-columns:1fr;gap:10px;padding:0 10px}
+  .t{min-height:0;padding-top:44px;border-radius:24px}
+  .how{grid-template-columns:1fr 1fr}
+  .chats{padding:36px 14px 28px}
+  .big img{max-width:none;width:150%}
+  .five{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding:32px 20px}
+  .five img{width:62%;flex:none;scroll-snap-align:center}
+}
+@media(max-width:560px){.how,.chats{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){
+  h1 b{animation:up .9s calc(var(--d,0)*110ms) cubic-bezier(.2,.8,.2,1) backwards}
+  h1 span:nth-child(2) b{--d:1}h1 span:nth-child(3) b{--d:2}
+  @keyframes up{from{transform:translateY(110%)}}
+  @supports(animation-timeline:view()){
+    .shot>*{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 75%}
+    .wide{animation:widen linear both;animation-timeline:view();animation-range:entry 0% entry 85%}
+    @keyframes widen{from{clip-path:inset(0 9% round 60px)}to{clip-path:inset(0 0 round 28px)}}
+    .shot.cards>*{animation-name:fan;animation-range:entry 20% cover 48%}
+    @keyframes fan{from{transform:none;margin-inline:-17%}}
+    @keyframes rise{from{transform:translateY(70px) scale(.94)}}
+  }
+}
+@media(prefers-reduced-motion:reduce){.hero small{visibility:hidden}html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<nav aria-label="Разделы"><div><a href="#top">meelton</a><a class="x" href="#dev">Разработка</a><a class="x" href="#design">Дизайн</a><a href="https://t.me/meeltonmeelton">Написать</a></div></nav>
+<header class="hero" id="top">
+  <div class="halo"><h1><span><b>От идеи</b></span> <span><b>до рабочей</b></span> <span><b>ссылки</b></span></h1>
+  <p>Делаю Telegram-ботов, сайты, приложения и карточки товаров с помощью ИИ.</p>
+  <div class="row"><a class="btn" href="#dev">Смотреть работы</a><a class="btn line" href="https://t.me/meeltonmeelton">Написать в Telegram</a></div></div>
+  <small>Нажмите на фон</small>
+</header>
+<main id="work">
+<section class="work" id="dev">
+  <h2>Разработка</h2>
+  <article class="t wide dark" style="--c:#0f0f12">
+    <h3>Четыре бота для малого бизнеса</h3>
+    <p>Отвечают клиентам, собирают заявки, записывают на услугу и рассказывают о компании.</p>
+    <a class="go" href="https://t.me/mybusinesscardonebot">Открыть в Telegram</a>
+    <span class="tag">Python, aiogram, Gemini API. Демо</span>
+    <div class="chats">
+      <div class="chat" style="--a:#a78bfa;--n:0"><h4>Визитка</h4><span class="me">Что умеет бот?</span><span class="bot">Покажу бота в деле, цены и сроки. Заявка займёт два шага.</span><span class="key">Посмотреть демо</span><span class="key">Цены и сроки</span></div>
+      <div class="chat" style="--a:#6aa8ff;--n:1"><h4>ИИ-ассистент</h4><span class="me">Сколько стоит?</span><span class="bot">Отвечаю на вопросы об услугах и ценах: текстом, голосом и по фото.</span><span class="key">Задать вопрос</span></div>
+      <div class="chat" style="--a:#ffa347;--n:2"><h4>Сбор заявок</h4><span class="me">Хочу оставить заявку</span><span class="bot">Четыре вопроса кнопками, меньше минуты.</span><span class="key">Оставить заявку</span><span class="key">Перезвоните мне</span></div>
+      <div class="chat" style="--a:#35d6a0;--n:3"><h4>Онлайн-запись</h4><span class="me">Можно записаться?</span><span class="bot">Выберите услугу, дату и время. Без звонков и переписки.</span><span class="key">Записаться</span><span class="key">Услуги и цены</span></div>
+    </div>
+  </article>
+  <article class="t" style="--c:#e3e9ea">
+    <h3>Кабинет покупателя</h3>
+    <p>Где заказ, сколько стоит и что делать дальше. Всё на одной странице.</p>
+    <a class="go" href="https://buyer-cabinet-ruby.vercel.app">Открыть сайт</a>
+    <span class="tag">Тестовое задание</span>
+    <div class="shot" style="padding-inline:28px;padding-bottom:36px"><img loading="lazy" src="https://cdn.jsdelivr.net/gh/constantinesee/buyer-cabinet@main/docs/preview.png" width="1200" height="760" alt="Страница заявки на компьютере и телефоне"></div>
+  </article>
+  <article class="t" style="--c:#f2f1ec">
+    <h3>Калькулятор селлера</h3>
+    <p>Сколько остаётся с одной продажи на WB и Ozon после всех расходов.</p>
+    <a class="go" href="https://seller-calc-ten.vercel.app">Открыть приложение</a>
+    <span class="tag">Концепт</span>
+    <div class="shot big"><img loading="lazy" src="https://lh3.googleusercontent.com/d/11r1Cg-oqo0-nSlMUhB9Om3p0tRuZyLkw=w1600" width="1200" height="750" alt="Калькулятор показывает прибыль, маржу и расходы"></div>
+  </article>
+  <article class="t" style="--c:#e6ebed">
+    <h3>Тихий берег</h3>
+    <p>Сайт кофейни: меню, заказ зёрен и таймер заваривания.</p>
+    <a class="go" href="https://tihiy-bereg-flax.vercel.app">Открыть сайт</a>
+    <span class="tag">Демо-проект</span>
+    <div class="shot big"><img loading="lazy" style="clip-path:inset(0 1.4% 0 0)" src="https://lh3.googleusercontent.com/d/1gCbj-fUufLhBKAPTbEwHgjcJ0YHNBtZz=w1600" width="1000" height="416" alt="Первый экран сайта кофейни с чашкой"></div>
+  </article>
+  <article class="t dark" style="--c:#121228">
+    <h3>Дела на день</h3>
+    <p>Задачи с метками, таймер фокуса и график за неделю.</p>
+    <a class="go" href="https://dela-na-den.vercel.app">Открыть приложение</a>
+    <span class="tag">Мини-приложение</span>
+    <div class="shot big"><img loading="lazy" style="clip-path:inset(0 1.4% 0 0)" src="https://lh3.googleusercontent.com/d/143_UKzW94FIPahrhWoyeGeLFJeNQEutf=w1600" width="1000" height="416" alt="Список задач в тёмной теме"></div>
+  </article>
+  <article class="t wide dark" style="--c:#0d4fd0;--s:#d5e3ff;min-height:0">
+    <h3>Орфографер</h3>
+    <p>Программа для Windows. Выделяете текст, жмёте боковую кнопку мыши, ошибок нет. Работает без интернета.</p>
+    <div class="fix"><output id="txt" aria-live="polite"></output><button type="button" id="fix">Исправить</button></div>
+  </article>
+</section>
+<section class="work" id="design">
+  <h2>Дизайн</h2>
+  <article class="t wide" style="--c:#f7dfc4">
+    <h3>Карточки и принты</h3>
+    <p>Десять слайдов для маркетплейсов и 42 принта для сувениров. У каждого товара своя идея.</p>
+    <a class="go" href="/raboty">Смотреть все работы</a>
+    <span class="tag">Концепты</span>
+    <div class="shot five"><img loading="lazy" src="works/mug1.webp" width="1050" height="1400" alt="Карточка кружки с капибарой"><img loading="lazy" src="works/tee1.webp" width="1050" height="1400" alt="Карточка футболки"><img loading="lazy" src="works/case1.webp" width="1050" height="1400" alt="Карточка чехла"><img loading="lazy" src="works/tote1.webp" width="1050" height="1400" alt="Карточка шоппера"><img loading="lazy" src="works/poster1.webp" width="1050" height="1400" alt="Карточка плаката"></div>
+  </article>
+  <article class="t" style="--c:#dcebf5">
+    <h3>Карточка товара</h3>
+    <p>Обычное фото банки превратилось в три слайда для Ozon и WB.</p>
+    <span class="tag">Первый слайд сделан как тестовое задание</span>
+    <div class="shot cards"><img loading="lazy" src="https://lh3.googleusercontent.com/d/1Z-dIQu0wbM0omeQ2oRx5-3anIqh4Z-c5=w900" width="600" height="800" alt="Главный слайд карточки крема"><img loading="lazy" src="https://lh3.googleusercontent.com/d/1hUcuNOhMLm3tXpuNvisYBWCrjeNnnh65=w900" width="600" height="800" alt="Слайд о составе"><img loading="lazy" src="https://lh3.googleusercontent.com/d/1bDMM5Pp3KBKLkKfr5cpPm44fj4OrjZB0=w900" width="600" height="800" alt="Слайд о нанесении"></div>
+  </article>
+  <article class="t" style="--c:#ece5dd">
+    <h3>Обложка блокнота</h3>
+    <p>Макет А5 под печать и баннер для маркетплейса.</p>
+    <span class="tag">Тестовое задание, не для продажи</span>
+    <div class="shot" style="padding-bottom:56px"><img loading="lazy" style="width:min(62%,430px);border-radius:18px;box-shadow:0 18px 44px #4b362540" src="https://lh3.googleusercontent.com/d/1APGSJarP_qHTglljbpJRppdEvS37Tav-=w1100" width="600" height="800" alt="Блокнот с красной пластинкой на обложке"></div>
+  </article>
+</section>
+<section id="how" class="how-wrap">
+  <h2 style="text-align:center">Как работаю</h2>
+  <ol class="how"><li><b>Разбираюсь</b>Уточняю цель, аудиторию и примеры.</li><li><b>Собираю</b>Делаю первую версию с ИИ и показываю вам.</li><li><b>Проверяю</b>Тестирую на телефоне и компьютере.</li><li><b>Отдаю</b>Публикую и передаю ссылку и файлы.</li></ol>
+</section>
+<section class="end" id="contact"><div class="halo">
+  <h2>Есть задача?</h2>
+  <div class="row"><a class="btn" href="https://t.me/meeltonmeelton">Написать в Telegram</a><a class="btn line" href="mailto:mysticalstantine@gmail.com">mysticalstantine@gmail.com</a></div></div>
+</section>
+</main>
+<footer>meelton, Петропавловск, Казахстан. <button type="button" id="pause">Остановить фон</button></footer>
+<script>
+// Фон: сетка точек, по которой идут цветные волны
+(()=>{
+const c=document.getElementById('bg'),x=c.getContext('2d'),P=document.getElementById('pause');
+const C=['#7a3df0','#ff8a00','#ee3040','#0a6bff','#12b98a','#ffb400'];
+const still=matchMedia('(prefers-reduced-motion:reduce)');
+let W,H,G,run=!still.matches,raf=0,t=0,last=0,mx=-1e4,my=-1e4,waves=[],hit=0;
+function size(){const d=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;G=W<700?26:34;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);draw()}
+function draw(){
+  x.clearRect(0,0,W,H);
+  for(let y=G/2;y<H;y+=G)for(let X=G/2;X<W;X+=G){
+    const n=Math.sin(X*.0052+t*.55)+Math.sin(y*.0068-t*.42)+Math.sin((X+y)*.0038+t*.3);
+    let k=Math.max(0,n-.9)*.62,col=C[Math.floor(((X*.7+y)*.0016+t*.05)%6+6)%6];
+    const m=1-Math.hypot(X-mx,y-my)/150; if(m>0)k+=m*1.1;
+    for(const w of waves){const e=1-Math.abs(Math.hypot(X-w.x,y-w.y)-(t-w.t)*620)/90,f=1-(t-w.t)/2.2;if(e>0&&f>0){k+=e*2.2*f;if(e*f>.15)col=w.c}}
+    x.globalAlpha=Math.min(.95,.2+k*.55);x.fillStyle=k>.06?col:'#a9abb4';
+    x.beginPath();x.arc(X,y,1.2+Math.min(k,2.4)*2.6,0,6.3);x.fill();
+  }
+}
+function loop(n){const dt=Math.min(.05,(n-last)/1000);last=n;t+=dt;waves=waves.filter(w=>t-w.t<2.2);draw();raf=run||waves.length?requestAnimationFrame(loop):0}
+function go(){if(!raf&&!document.hidden){last=performance.now();raf=requestAnimationFrame(loop)}}
+function label(){P.textContent=run?'Остановить фон':'Запустить фон'}
+addEventListener('resize',size);
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mx=e.clientX;my=e.clientY}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0}else if(run)go()});
+addEventListener('click',e=>{if(still.matches||e.target.closest('a,button,.t'))return;waves.push({x:e.clientX,y:e.clientY,t,c:C[hit++%6]});go()});
+P.onclick=()=>{run=!run;label();if(run)go()};
+label();size();if(run)go();
+})();
+const chats=document.querySelector('.chats');
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&'IntersectionObserver'in window){chats.classList.add('wait');new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){chats.classList.remove('wait');o.disconnect()}},{threshold:.25}).observe(chats)}
+const txt=document.getElementById('txt'),b=document.getElementById('fix');
+const bad='<span><u>Превет</u>, скинь <u>пожалуста</u> макет</span>',ok='<span>Привет, скинь, пожалуйста, макет</span>';
+let done=false;
+const show=()=>{txt.innerHTML=done?ok:bad;b.textContent=done?'Вернуть ошибки':'Исправить'};
+b.onclick=()=>{done=!done;show()};show();
+</script>
+</body>
+</html>
